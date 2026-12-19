@@ -1,0 +1,42 @@
+[
+ {
+  "slot": "IMG-001",
+  "file": "images/hero.webp",
+  "source": "本人公開照片為底AI重繪"
+ },
+ {
+  "slot": "IMG-002",
+  "file": "images/roof.webp",
+  "source": "AI生成示意"
+ },
+ {
+  "slot": "IMG-003",
+  "file": "images/awning.webp",
+  "source": "AI生成示意"
+ },
+ {
+  "slot": "IMG-004",
+  "file": "images/wall.webp",
+  "source": "AI生成示意"
+ },
+ {
+  "slot": "IMG-005",
+  "file": "images/work1.webp",
+  "source": "本人Instagram公開短影音封面"
+ },
+ {
+  "slot": "IMG-006",
+  "file": "images/work2.webp",
+  "source": "本人Instagram公開短影音封面"
+ },
+ {
+  "slot": "IMG-007",
+  "file": "images/work3.webp",
+  "source": "本人Instagram公開短影音封面"
+ },
+ {
+  "slot": "IMG-008",
+  "file": "images/lions.webp",
+  "source": "TNN數位台灣地方新聞"
+ }
+]
