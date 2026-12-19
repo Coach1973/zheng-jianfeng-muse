@@ -13,7 +13,7 @@ body{word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:c
 img{max-width:100%;display:block}
 a{color:#0b6e8c}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px;min-width:0}
-header{position:sticky;top:0;z-index:50;background:rgba(16,42,54,.96);color:#fff}
+header{position:sticky;top:0;z-index:50;background:#102a36;color:#fff}
 header .wrap{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .logo{font-size:26px;font-weight:900;color:#ffd23f;text-decoration:none;letter-spacing:1px}
 nav{display:flex;gap:22px;flex-wrap:wrap;min-width:0}
@@ -55,15 +55,17 @@ h2{font-size:42px;font-weight:900;color:#102a36;margin-bottom:10px}
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
 .svc div{background:#e7f2f6;border:2px solid #bcd9e4;border-radius:16px;padding:20px;font-weight:900;color:#102a36;text-align:center;min-width:0;transition:.2s}
 .svc div:hover{background:#ffd23f;transform:translateY(-4px)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.split img{border-radius:22px;width:100%;box-shadow:0 16px 44px rgba(16,42,54,.22)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch}
+.split img{border-radius:22px;width:100%;height:100%;object-fit:cover;box-shadow:0 16px 44px rgba(16,42,54,.22)}
+.split .txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .tl{border-left:5px solid #ffd23f;padding-left:28px;display:grid;gap:26px}
 .tl b{color:#0b6e8c;font-size:24px}
 .tl p{color:#3c525d}
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .works figure{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(16,42,54,.12);min-width:0}
+.works figure a{display:block;text-decoration:none;color:inherit}
 .works img{width:100%;height:520px;object-fit:cover;object-position:top}
-figcaption{padding:18px 22px;font-size:20px;color:#3c525d;font-weight:700}
+figcaption{padding:18px 22px;font-size:20px;color:#3c525d;font-weight:700;min-height:141px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .step{background:#fff;border-radius:20px;padding:30px;box-shadow:0 8px 28px rgba(16,42,54,.10);min-width:0}
 .step i{display:inline-flex;width:56px;height:56px;border-radius:50%;background:#0b6e8c;color:#fff;font-style:normal;font-weight:900;font-size:28px;align-items:center;justify-content:center;margin-bottom:14px}
@@ -79,15 +81,19 @@ footer a{color:#ffd23f;text-decoration:none;font-weight:700}
 .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:60}
 .dots a{width:16px;height:16px;border-radius:50%;background:#9fc3d1;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .dots a.on{background:#ffd23f}
-#top{position:fixed;right:22px;bottom:26px;z-index:60;background:#ffd23f;color:#102a36;border:none;border-radius:999px;padding:14px 22px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#top{position:fixed;right:22px;bottom:26px;z-index:60;background:#ffd23f;color:#102a36;border:none;border-radius:999px;padding:14px 22px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
 .rise{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .rise.show{opacity:1;transform:none}
 @media(max-width:900px){
- .hero .wrap,.split,.contact .box{grid-template-columns:1fr}
+ .hero .wrap,.split,.contact .box{grid-template-columns:minmax(0,1fr)}
+ .tl{grid-template-columns:minmax(0,1fr)}
  .hero h1{font-size:44px}.hero img{height:520px}
  .nums,.cards,.works,.steps{grid-template-columns:1fr}
  .svc{grid-template-columns:1fr 1fr}
  .works img{height:auto}
+ .split img{height:auto}
+ figcaption{min-height:0}
  .dots{display:none}
  section{padding:52px 0}
 }
@@ -147,9 +153,9 @@ footer a{color:#ffd23f;text-decoration:none;font-weight:700}
 <div class="kicker">ON SITE</div><h2>工地現場，就是他的舞台</h2>
 <p class="lead">小丸子的短影音不拍廣告詞，拍的是真實屋頂、真實汗水，還有工程人專屬的幽默感。</p>
 <div class="works">
-<figure class="rise"><img src="images/work1.webp" data-slot="IMG-005" alt="鄭樫峯站在鐵皮屋頂上" loading="lazy"><figcaption>職業病：約他吃鬆餅，他卻盯著人家的鐵皮屋頂看。（Instagram 短影音畫面）</figcaption></figure>
-<figure class="rise"><img src="images/work2.webp" data-slot="IMG-006" alt="鄭樫峯在工地開懷大笑" loading="lazy"><figcaption>剛出社會的年輕人適合做鐵皮工程嗎？他的答案是：耐得住辛苦才來。（Instagram 短影音畫面）</figcaption></figure>
-<figure class="rise"><img src="images/work3.webp" data-slot="IMG-007" alt="鄭樫峯戴著遮陽帽在施工現場" loading="lazy"><figcaption>親力親為的負責人，技術不怕學不會，怕的是不肯學。（Instagram 短影音畫面）</figcaption></figure>
+<figure class="rise"><a href="https://www.instagram.com/feng090594134/" target="_blank" rel="noopener" aria-label="到 Instagram 看鐵皮小丸子的短影音"><img src="images/work1.webp" data-slot="IMG-005" alt="鄭樫峯站在鐵皮屋頂上" loading="lazy"><figcaption>職業病：約他吃鬆餅，他卻盯著人家的<span class="nw">鐵皮屋頂</span>看。<span class="nw">（Instagram 短影音畫面）</span></figcaption></a></figure>
+<figure class="rise"><a href="https://www.instagram.com/feng090594134/" target="_blank" rel="noopener" aria-label="到 Instagram 看鐵皮小丸子的短影音"><img src="images/work2.webp" data-slot="IMG-006" alt="鄭樫峯在工地開懷大笑" loading="lazy"><figcaption>剛出社會的年輕人適合做<span class="nw">鐵皮工程嗎？</span>他的答案是：耐得住辛苦才來。<span class="nw">（Instagram 短影音畫面）</span></figcaption></a></figure>
+<figure class="rise"><a href="https://www.instagram.com/feng090594134/" target="_blank" rel="noopener" aria-label="到 Instagram 看鐵皮小丸子的短影音"><img src="images/work3.webp" data-slot="IMG-007" alt="鄭樫峯戴著遮陽帽在施工現場" loading="lazy"><figcaption>親力親為的負責人，技術不怕學不會，怕的是不肯學。<span class="nw">（Instagram 短影音畫面）</span></figcaption></a></figure>
 </div>
 </div></section>
 
@@ -157,8 +163,8 @@ footer a{color:#ffd23f;text-decoration:none;font-weight:700}
 <div class="kicker">PUBLIC GOOD</div><h2>做工程，也做公益</h2>
 <div class="split">
 <img src="images/lions.webp" data-slot="IMG-008" alt="歸仁獅子會捐血活動合影" loading="lazy">
-<div>
-<p style="color:#3c525d">鄭樫峯是台南市歸仁獅子會的捐血活動總幹事。歸仁獅子會連續 <span class="nw">22 年</span>結合企業界與機關團體舉辦捐血活動，配合台南捐血中心「捐血月」擴大辦理；前年募得 <span class="nw">1,790 袋</span>、去年 <span class="nw">1,886 袋</span>鮮血，<span class="nw">2026 年</span>在新豐高中舉辦「獅子有愛、捐血有情」愛心捐血嘉年華，目標再創新高。</p>
+<div class="txt">
+<p style="color:#3c525d">鄭樫峯是台南市歸仁獅子會的捐血活動總幹事。歸仁獅子會<span class="nw">連續 22 年</span>結合企業界與機關團體舉辦捐血活動，配合台南捐血中心「捐血月」擴大辦理；前年募得 <span class="nw">1,790 袋</span>、去年 <span class="nw">1,886 袋</span>鮮血，<span class="nw">2026 年</span>在新豐高中舉辦「獅子有愛、捐血有情」愛心捐血嘉年華，目標再創新高。</p>
 <p style="color:#3c525d;margin-top:16px">白天爬屋頂修漏水，假日捲起袖子號召捐血——這就是鐵皮小丸子的日常。</p>
 </div></div>
 </div></section>
@@ -168,7 +174,7 @@ footer a{color:#ffd23f;text-decoration:none;font-weight:700}
 <p class="lead">想評估或比價，先把資訊傳給小丸子，他就能初步判斷怎麼處理。</p>
 <div class="steps">
 <div class="step rise"><i>1</i><h3>所在行政區</h3><p>告訴他房子在哪一區，台南、高雄為主，全台案件也可洽詢。</p></div>
-<div class="step rise"><i>2</i><h3>現場照片</h3><p>拍下屋頂、牆面或漏水處的照片，透過 Facebook 或官方 Line 傳給他。</p></div>
+<div class="step rise"><i>2</i><h3>現場照片</h3><p>拍下屋頂、牆面或漏水處的照片，透過 Facebook 私訊傳給他。</p></div>
 <div class="step rise"><i>3</i><h3>想處理的問題</h3><p>漏水、鏽蝕拆換、採光罩還是外牆穿鐵衣，講清楚需求，評估更準確。</p></div>
 </div>
 </div></section>
@@ -218,6 +224,8 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 // 導覽圓點目前段落
 const secs=['top-sec','about','services','works','public','process','contact'];
 addEventListener('scroll',()=>{let cur=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight/2)cur=i});
-document.querySelectorAll('.dots a').forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
+document.querySelectorAll('.dots a').forEach((a,i)=>a.classList.toggle('on',i===cur));
+document.getElementById('top').classList.toggle('show',scrollY>innerHeight)},{passive:true});
+document.getElementById('top').classList.toggle('show',scrollY>innerHeight);
 </script>
 </body></html>
